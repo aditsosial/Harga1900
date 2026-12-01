@@ -2,73 +2,149 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dokumentasi Evaluasi Tim Harga Se-Provinsi Babel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2540">
+<title>Evaluasi Tim Harga BPS Provinsi Kepulauan Bangka Belitung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef2f2; --surface:#ffffff; --ink:#12252b; --mute:#52656c;
-  --line:#c5d0d2; --sea:#0f6b73; --focus:#c8872b;
+  --bg:#f3f7f7; --surface:#ffffff; --ink:#0a2540; --mute:#5b7083; --line:#dce6e9;
+  --sea:#0e7c86; --on-sea:#ffffff; --tint:rgba(14,124,134,.10);
+  --navy:#0a2540; --lagoon:#2bc4bd; --focus:#ff9f1c;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#0e1a1e; --surface:#132429; --ink:#e6eeef; --mute:#9bb0b6; --line:#26393f; --sea:#5fc1c9;}
+  :root{--bg:#07131d; --surface:#0e2536; --ink:#e8f1f4; --mute:#94a9b8; --line:#1c3a4f;
+        --sea:#4fd1c9; --on-sea:#04202a; --tint:rgba(79,209,201,.14);}
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Public Sans",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;margin:0 0 12px;letter-spacing:-.02em}
-.lead{color:var(--mute);margin:0 0 32px;max-width:60ch}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-input[type=search]{flex:1 1 220px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 28px}
-.chip{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--surface)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* Hero */
+.hero{position:relative;background:var(--navy);color:#fff;
+  padding:max(52px,calc(env(safe-area-inset-top) + 28px)) 0 92px;overflow:hidden}
+.hero h1{margin:0 0 14px;font-size:clamp(2rem,8.5vw,3.1rem);line-height:1.06;font-weight:800;
+  letter-spacing:-.03em;max-width:12em;animation:rise .6s ease both}
+.hero p{margin:0;max-width:32ch;color:rgba(255,255,255,.78);animation:rise .6s .1s ease both}
+.waves{position:absolute;left:0;bottom:-1px;width:100%;height:64px;display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Pencarian + filter */
+.bar{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.search{position:relative}
+.search svg{position:absolute;left:15px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--mute);
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+input[type=search]{width:100%;height:50px;padding:0 16px 0 44px;font:inherit;font-size:16px;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;-webkit-appearance:none;appearance:none}
+input[type=search]::placeholder{color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 16px;font:600 .9rem "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--on-sea)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-section{margin-top:36px}
-h2{font-size:1.15rem;font-weight:800;margin:0;padding-bottom:8px;border-bottom:2px solid var(--sea)}
-ul{list-style:none;margin:0;padding:0}
-li{border-bottom:1px solid var(--line)}
-li a{display:block;padding:14px 4px;color:inherit;text-decoration:none}
-li a:hover .t{color:var(--sea);text-decoration:underline}
-.row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.t{font-weight:600}
-.d{color:var(--mute);font-size:.88rem;white-space:nowrap}
-.n{color:var(--mute);font-size:.92rem;margin-top:2px}
-.state{color:var(--mute);padding:24px 0}
+
+/* Daftar */
+main{padding-bottom:max(56px,env(safe-area-inset-bottom))}
+section{margin-top:24px}
+h2{margin:0 0 10px 2px;font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 14px;color:inherit;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:border-color .15s,transform .15s}
+.item:hover{border-color:var(--sea)}
+.item:active{transform:scale(.985)}
+.ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--tint);color:var(--sea)}
+.ico svg,.go svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.ico svg{width:22px;height:22px;stroke-width:1.9}
+.txt{flex:1;min-width:0}
+.t{font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.n{margin-top:2px;color:var(--mute);font-size:.88rem;line-height:1.4}
+.go{flex:none;width:20px;height:20px;color:var(--mute)}
+.go svg{width:20px;height:20px;stroke-width:2}
+
+/* Link rapat virtual (Zoom dsb.) tampil menonjol */
+.live{background:var(--navy);border-color:#0e7c86;color:#fff}
+.live .ico{background:rgba(255,255,255,.12);color:var(--lagoon)}
+.live .n{color:rgba(255,255,255,.72)}
+.live .go{color:var(--lagoon)}
+
+.state{padding:40px 0;text-align:center;color:var(--mute)}
 .err{color:#b3261e}
 @media (prefers-color-scheme: dark){.err{color:#f2b8b5}}
-footer{margin-top:56px;color:var(--mute);font-size:.85rem}
+.note{margin:32px 0 0;text-align:center;color:var(--mute);font-size:.82rem}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Dokumentasi Evaluasi Tim Harga Se-Provinsi Babel</h1>
-  <p class="lead">Kumpulan link undangan, daftar hadir, materi, dan dokumen lain dari kegiatan evaluasi. Klik judul untuk membuka dokumen.</p>
-
-  <div class="tools">
-    <input id="q" type="search" placeholder="Cari dokumen…" aria-label="Cari dokumen">
+<header class="hero">
+  <div class="wrap">
+    <h1>Evaluasi Tim Harga Se-Provinsi Babel</h1>
+    <p>Undangan, daftar hadir, materi, dan tautan kegiatan dalam satu tempat.</p>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
-  <div id="out" class="state">Memuat data…</div>
+  <svg class="waves" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,28 C220,64 430,0 700,26 C980,54 1200,60 1440,18 L1440,64 L0,64Z" fill="#0e7c86" opacity=".55"/>
+    <path d="M0,44 C260,12 520,62 780,40 C1040,18 1240,26 1440,48 L1440,64 L0,64Z" fill="var(--bg)"/>
+  </svg>
+</header>
 
-  <footer id="foot"></footer>
+<div class="bar">
+  <div class="wrap">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Cari dokumen…" aria-label="Cari dokumen" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="out" class="state">Memuat data…</div>
+  <p id="foot" class="note" hidden></p>
 </main>
 
 <script>
 /* ====== PENGATURAN ======
-   Tempel link CSV dari Google Sheets di sini:
-   File → Bagikan → Publikasikan ke web → pilih sheet → format CSV → Publikasikan.
-   Kolom wajib di baris pertama: Kategori | Judul | Link | Tanggal | Keterangan */
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQHf8XRpDhtdsP610tnh_LsaFco5yFpUAM50TkXV4GFCDnXo7J_LbN_p-xYPofsZHR05FRbNzNu-cgH/pub?output=csv";
+   Tempel link CSV dari Google Sheets di sini (File → Bagikan → Publikasikan ke web → CSV).
+   Kolom di baris pertama: Kategori | Judul | Link | Keterangan  (kolom Tanggal tidak dipakai lagi) */
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQHf8XRpDhtdsP610tnh_LsaFco5yFpUAM50TkXV4GFCDnXo7J_LbN_p-xYPofsZHR05FRbNzNu-cgH/pubhtml";
 
 /* Data contoh, tampil selama SHEET_CSV_URL masih kosong */
 const DEMO = [
-  {kategori:"Undangan", judul:"Surat undangan evaluasi tim harga", link:"https://example.com", tanggal:"2026-11-10", keterangan:"Contoh data"},
-  {kategori:"Daftar Hadir", judul:"Daftar hadir hari pertama", link:"https://example.com", tanggal:"2026-11-12", keterangan:"Contoh data"},
-  {kategori:"Materi", judul:"Paparan evaluasi harga kabupaten/kota", link:"https://example.com", tanggal:"2026-11-12", keterangan:"Contoh data"}
+  {kategori:"Zoom", judul:"Ruang Virtual", link:"https://example.com", keterangan:"Klik untuk bergabung"},
+  {kategori:"Undangan", judul:"Surat undangan evaluasi", link:"https://example.com", keterangan:""},
+  {kategori:"Daftar Hadir", judul:"Daftar hadir", link:"https://example.com", keterangan:""},
+  {kategori:"Materi", judul:"Paparan evaluasi harga", link:"https://example.com", keterangan:""}
 ];
+
+const ICONS = {
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  check:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  go:'<path d="m9 6 6 6-6 6"/>'
+};
+const LIVE_RE=/zoom|virtual|meet|daring|online/i;
+function iconFor(cat){
+  if(/undang/i.test(cat)) return "mail";
+  if(/hadir|absen|presensi/i.test(cat)) return "check";
+  if(/materi|paparan|slide|bahan/i.test(cat)) return "book";
+  if(LIVE_RE.test(cat)) return "video";
+  if(/foto|galeri/i.test(cat)) return "image";
+  if(/notulen|laporan|risalah|surat/i.test(cat)) return "file";
+  return "link";
+}
+function svg(name,size){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[name]+'</svg>';
+}
 
 function parseCSV(text){
   const rows=[]; let row=[], cell="", q=false;
@@ -95,20 +171,13 @@ function toItems(rows){
     kategori:(r[idx("kategori")]||"Lainnya").trim()||"Lainnya",
     judul:(r[idx("judul")]||"").trim(),
     link:(r[idx("link")]||"").trim(),
-    tanggal:(r[idx("tanggal")]||"").trim(),
     keterangan:(r[idx("keterangan")]||"").trim()
   })).filter(x=>x.judul&&/^https?:\/\//i.test(x.link));
 }
 
 let items=[], active="Semua";
 const $=id=>document.getElementById(id);
-
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-
-function fmt(d){
-  const t=Date.parse(d); if(isNaN(t)) return d;
-  return new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-}
 
 function renderChips(){
   const cats=["Semua",...new Set(items.map(i=>i.kategori))];
@@ -130,16 +199,17 @@ function renderList(){
   shown.forEach(i=>{if(!groups.has(i.kategori))groups.set(i.kategori,[]);groups.get(i.kategori).push(i);});
   groups.forEach((list,cat)=>{
     const s=el("section"); s.appendChild(el("h2","",cat));
-    const ul=el("ul");
+    const box=el("div","list");
     list.forEach(i=>{
-      const li=el("li"), a=el("a"); a.href=i.link; a.target="_blank"; a.rel="noopener noreferrer";
-      const r=el("div","row"); r.appendChild(el("span","t",i.judul));
-      if(i.tanggal) r.appendChild(el("span","d",fmt(i.tanggal)));
-      a.appendChild(r);
-      if(i.keterangan) a.appendChild(el("div","n",i.keterangan));
-      li.appendChild(a); ul.appendChild(li);
+      const a=el("a","item"+(LIVE_RE.test(i.kategori)?" live":""));
+      a.href=i.link; a.target="_blank"; a.rel="noopener noreferrer";
+      const ico=el("span","ico"); ico.innerHTML=svg(iconFor(i.kategori));
+      const txt=el("div","txt"); txt.appendChild(el("div","t",i.judul));
+      if(i.keterangan) txt.appendChild(el("div","n",i.keterangan));
+      const go=el("span","go"); go.innerHTML=svg("go");
+      a.append(ico,txt,go); box.appendChild(a);
     });
-    s.appendChild(ul); out.appendChild(s);
+    s.appendChild(box); out.appendChild(s);
   });
 }
 
@@ -147,16 +217,16 @@ async function init(){
   $("q").addEventListener("input",renderList);
   if(!SHEET_CSV_URL){
     items=DEMO;
+    $("foot").hidden=false;
     $("foot").textContent="Menampilkan data contoh. Isi SHEET_CSV_URL di index.html untuk memakai data spreadsheet.";
   } else {
     try{
       const res=await fetch(SHEET_CSV_URL);
       if(!res.ok) throw new Error(res.status);
       items=toItems(parseCSV(await res.text()));
-      $("foot").textContent="Data diambil dari spreadsheet dan diperbarui setiap halaman dibuka.";
     }catch(e){
       $("out").className="state err";
-      $("out").textContent="Data tidak bisa dimuat. Pastikan sheet sudah dipublikasikan ke web dalam format CSV.";
+      $("out").textContent="Data tidak bisa dimuat. Coba muat ulang halaman ini.";
       return;
     }
   }
