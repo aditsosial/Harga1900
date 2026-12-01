@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentasi Evaluasi Tim Harga Se-Provinsi Babel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f2; --surface:#ffffff; --ink:#12252b; --mute:#52656c;
+  --line:#c5d0d2; --sea:#0f6b73; --focus:#c8872b;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0e1a1e; --surface:#132429; --ink:#e6eeef; --mute:#9bb0b6; --line:#26393f; --sea:#5fc1c9;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Public Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;margin:0 0 12px;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0 0 32px;max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+input[type=search]{flex:1 1 220px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 28px}
+.chip{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--surface)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+section{margin-top:36px}
+h2{font-size:1.15rem;font-weight:800;margin:0;padding-bottom:8px;border-bottom:2px solid var(--sea)}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line)}
+li a{display:block;padding:14px 4px;color:inherit;text-decoration:none}
+li a:hover .t{color:var(--sea);text-decoration:underline}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.t{font-weight:600}
+.d{color:var(--mute);font-size:.88rem;white-space:nowrap}
+.n{color:var(--mute);font-size:.92rem;margin-top:2px}
+.state{color:var(--mute);padding:24px 0}
+.err{color:#b3261e}
+@media (prefers-color-scheme: dark){.err{color:#f2b8b5}}
+footer{margin-top:56px;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dokumentasi Evaluasi Tim Harga Se-Provinsi Babel</h1>
+  <p class="lead">Kumpulan link undangan, daftar hadir, materi, dan dokumen lain dari kegiatan evaluasi. Klik judul untuk membuka dokumen.</p>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari dokumen…" aria-label="Cari dokumen">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+  <div id="out" class="state">Memuat data…</div>
+
+  <footer id="foot"></footer>
+</main>
+
+<script>
+/* ====== PENGATURAN ======
+   Tempel link CSV dari Google Sheets di sini:
+   File → Bagikan → Publikasikan ke web → pilih sheet → format CSV → Publikasikan.
+   Kolom wajib di baris pertama: Kategori | Judul | Link | Tanggal | Keterangan */
+const SHEET_CSV_URL = "";
+
+/* Data contoh, tampil selama SHEET_CSV_URL masih kosong */
+const DEMO = [
+  {kategori:"Undangan", judul:"Surat undangan evaluasi tim harga", link:"https://example.com", tanggal:"2026-11-10", keterangan:"Contoh data"},
+  {kategori:"Daftar Hadir", judul:"Daftar hadir hari pertama", link:"https://example.com", tanggal:"2026-11-12", keterangan:"Contoh data"},
+  {kategori:"Materi", judul:"Paparan evaluasi harga kabupaten/kota", link:"https://example.com", tanggal:"2026-11-12", keterangan:"Contoh data"}
+];
+
+function parseCSV(text){
+  const rows=[]; let row=[], cell="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; }
+      else cell+=c;
+    } else if(c==='"') q=true;
+    else if(c===','){row.push(cell);cell="";}
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      row.push(cell);cell="";rows.push(row);row=[];
+    } else cell+=c;
+  }
+  if(cell!==""||row.length){row.push(cell);rows.push(row);}
+  return rows;
+}
+
+function toItems(rows){
+  const head=rows[0].map(h=>h.trim().toLowerCase());
+  const idx=n=>head.indexOf(n);
+  return rows.slice(1).map(r=>({
+    kategori:(r[idx("kategori")]||"Lainnya").trim()||"Lainnya",
+    judul:(r[idx("judul")]||"").trim(),
+    link:(r[idx("link")]||"").trim(),
+    tanggal:(r[idx("tanggal")]||"").trim(),
+    keterangan:(r[idx("keterangan")]||"").trim()
+  })).filter(x=>x.judul&&/^https?:\/\//i.test(x.link));
+}
+
+let items=[], active="Semua";
+const $=id=>document.getElementById(id);
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+
+function fmt(d){
+  const t=Date.parse(d); if(isNaN(t)) return d;
+  return new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+}
+
+function renderChips(){
+  const cats=["Semua",...new Set(items.map(i=>i.kategori))];
+  $("chips").replaceChildren(...cats.map(c=>{
+    const b=el("button","chip",c); b.type="button";
+    b.setAttribute("aria-pressed",String(c===active));
+    b.onclick=()=>{active=c;renderChips();renderList();};
+    return b;
+  }));
+}
+
+function renderList(){
+  const q=$("q").value.trim().toLowerCase();
+  const shown=items.filter(i=>(active==="Semua"||i.kategori===active)&&
+    (!q||(i.judul+" "+i.keterangan+" "+i.kategori).toLowerCase().includes(q)));
+  const out=$("out"); out.className=""; out.replaceChildren();
+  if(!shown.length){out.className="state";out.textContent="Tidak ada dokumen yang cocok.";return;}
+  const groups=new Map();
+  shown.forEach(i=>{if(!groups.has(i.kategori))groups.set(i.kategori,[]);groups.get(i.kategori).push(i);});
+  groups.forEach((list,cat)=>{
+    const s=el("section"); s.appendChild(el("h2","",cat));
+    const ul=el("ul");
+    list.forEach(i=>{
+      const li=el("li"), a=el("a"); a.href=i.link; a.target="_blank"; a.rel="noopener noreferrer";
+      const r=el("div","row"); r.appendChild(el("span","t",i.judul));
+      if(i.tanggal) r.appendChild(el("span","d",fmt(i.tanggal)));
+      a.appendChild(r);
+      if(i.keterangan) a.appendChild(el("div","n",i.keterangan));
+      li.appendChild(a); ul.appendChild(li);
+    });
+    s.appendChild(ul); out.appendChild(s);
+  });
+}
+
+async function init(){
+  $("q").addEventListener("input",renderList);
+  if(!SHEET_CSV_URL){
+    items=DEMO;
+    $("foot").textContent="Menampilkan data contoh. Isi SHEET_CSV_URL di index.html untuk memakai data spreadsheet.";
+  } else {
+    try{
+      const res=await fetch(SHEET_CSV_URL);
+      if(!res.ok) throw new Error(res.status);
+      items=toItems(parseCSV(await res.text()));
+      $("foot").textContent="Data diambil dari spreadsheet dan diperbarui setiap halaman dibuka.";
+    }catch(e){
+      $("out").className="state err";
+      $("out").textContent="Data tidak bisa dimuat. Pastikan sheet sudah dipublikasikan ke web dalam format CSV.";
+      return;
+    }
+  }
+  renderChips(); renderList();
+}
+init();
+</script>
+</body>
+</html>
